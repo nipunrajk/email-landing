@@ -15,6 +15,11 @@ figures, the traps, and the rules for what may not be used. No other document in
 defines the palette. A pre-commit hook (`npm run hooks:install`) verifies this repo
 still agrees with `email-canvas`.
 
+## Logo
+
+[`docs/logo/`](docs/logo/README.md) has the current logo in every form, the options that were
+not chosen, and what to know before changing it.
+
 ## Configuration
 
 Dev uses `.env.development` (editor at `localhost:3000`). Production builds read

@@ -247,43 +247,26 @@ onUnmounted(() => {
 
 <template>
   <section
-    class="border-y border-line bg-canvas py-6 transition-colors sm:py-8"
+    class="compatibility-strip bg-surface pt-10 pb-4 transition-colors sm:pt-14 sm:pb-5"
     @mouseenter="isHovered = true"
     @mouseleave="isHovered = false"
   >
-    <div class="shell">
-      <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-        <!-- Left Side: Harmonious Typographic Heading -->
-        <div class="flex min-h-[52px] flex-col justify-center">
-          <Transition name="text-fade" mode="out-in">
-            <div :key="activeItem.id" class="space-y-1">
-              <p class="text-[13px] font-medium text-muted">
-                {{ activeItem.verb }}
-              </p>
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                <h3 class="font-display text-[26px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-[30px]">
-                  {{ activeItem.name }}
-                </h3>
-                <span class="text-[14px] font-medium text-muted">
-                  &mdash; {{ activeItem.detail }}
-                </span>
-              </div>
-            </div>
-          </Transition>
-        </div>
-
-        <!-- Right Side: Interactive Focus Icon Strip -->
-        <div class="flex items-center gap-2 self-stretch justify-between sm:gap-2.5 md:self-auto md:justify-end">
+    <div>
+      <div class="compatibility-content flex flex-col items-center justify-center gap-4">
+        <!-- The same icon order represents import, exports, and email clients. -->
+        <div class="compatibility-icons flex items-center justify-center gap-1 sm:gap-3">
           <button
             v-for="(item, idx) in items"
             :key="item.id"
             type="button"
             @mouseenter="setActive(idx)"
             @focus="setActive(idx)"
-            class="group relative flex size-11 items-center justify-center rounded-xl transition-all duration-150 cursor-pointer sm:size-12"
+            @click="setActive(idx)"
+            :aria-pressed="activeIndex === idx"
+            class="group relative flex size-11 items-center justify-center rounded-lg transition-all duration-150 cursor-pointer sm:size-11"
             :class="[
               activeIndex === idx
-                ? 'bg-surface text-ink border border-line-strong shadow-xs scale-105'
+                ? 'bg-surface text-ink border border-line-strong shadow-xs'
                 : 'text-muted/80 hover:text-ink hover:bg-surface/50 border border-transparent'
             ]"
             :aria-label="`${item.verb} ${item.name}`"
@@ -295,12 +278,33 @@ onUnmounted(() => {
             />
           </button>
         </div>
+        <div class="compatibility-description" aria-live="off">
+          <Transition name="text-fade" mode="out-in">
+            <p :key="activeItem.id">
+              <span>{{ activeItem.verb }}</span>
+              <strong>{{ activeItem.name }}</strong>
+              <span class="description-divider" aria-hidden="true">·</span>
+              <span>{{ activeItem.detail }}</span>
+            </p>
+          </Transition>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.compatibility-content { max-width: 760px; margin-inline: auto; }
+.compatibility-description { min-height: 36px; width: 100%; text-align: center; }
+.compatibility-description p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 6px; row-gap: 2px; font-size: 12px; line-height: 1.7; color: var(--color-muted); }
+.compatibility-description strong { font-weight: 600; color: var(--color-ink); }
+.description-divider { padding-inline: 3px; }
+@media (max-width: 479px) {
+  .compatibility-icons { gap: 0; width: 100%; }
+  .compatibility-icons button { width: 12.5%; }
+  .compatibility-description p { font-size: 11px; }
+}
+
 .text-fade-enter-active,
 .text-fade-leave-active {
   transition:

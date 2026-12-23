@@ -91,15 +91,16 @@ rule, and don't add `aria-label`s to them.
 
 ## 4. Local to this repo
 
-**Brand mark.** `src/components/BrandMark.vue` and `public/favicon.svg` render the chamfered
-dispatch badge. Its three gradient stops are brand tokens, not new colors: `#2e7fa6` at 0%
-→ `#123c5a` at 52% → `#0c2c42` at 100%, with the arrow shadow in `#0a2231` at 0.5.
-`email-canvas/public/logo.svg` is the canonical artwork file.
+**Brand mark.** Split G, in three flat colors that are all tokens: `brand`, `tint` and white
+(`surface`). No gradient, no shadow. `src/components/BrandMark.vue` uses the tokens;
+`public/favicon.svg` and `public/getdraft-logo.png` hold the same values as literals because
+they load outside the page. Artwork, the other options and the reasoning are in
+[`docs/logo/`](docs/logo/README.md). `email-canvas` holds its own copies; change both together.
 
-**The footer's confetti** samples a weighted ramp from these tokens — white ×6, tint ×3,
-brand-bright ×3, brand ×1, coral ×1 — so the hover scatter is brand-family with one warm
-accent in fourteen. If you change the palette, that weighting is in `SiteFooter.vue` and
-wants a look.
+**The footer's wordmark** (`src/components/WordmarkSplit.vue`) is `surface` on its design side
+and `brand` with a `brand-bright` outline on its HTML side, on the `ink-deep` ground. The
+outline is what holds the letters: `brand` alone is 1.41:1 there. The code inside them is
+texture, not copy, so its `tint` is thinned below text contrast on purpose.
 
 **Known rough edge, not a regression.** The brand ramp has ~10.8° of hue drift
 (`tint` and `brand-bright` at H≈233°, `brand` and `brand-deep` at H≈243°) and a 0.37

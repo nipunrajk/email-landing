@@ -9,8 +9,7 @@ import Icon from '@/components/Icon.vue'
 // otherwise clicking through the nav jumps up and down.
 const nav = [
   { label: 'Product', href: '#product' },
-  { label: 'Integrations', href: '#exports' },
-  { label: 'Showcase', href: '#audiences' },
+  { label: 'Export formats', href: '#exports' },
   { label: 'Templates', href: '#templates' },
 ]
 
@@ -64,9 +63,9 @@ onBeforeUnmount(() => {
     <div
       class="shell flex h-16 items-center justify-between gap-4 sm:h-20"
     >
-      <a href="#top" class="group flex min-h-11 items-center gap-2.5 text-ink transition-opacity duration-150 hover:opacity-85">
-        <BrandMark class="size-8 sm:size-9 shadow-xs" />
-        <span class="font-sans text-[20px] font-extrabold tracking-[-0.03em] uppercase text-ink sm:text-[22px]">
+      <a href="/#top" class="flex min-h-11 items-center gap-2 text-ink transition-opacity duration-150 hover:opacity-85">
+        <BrandMark class="size-[29px] sm:size-8" />
+        <span class="font-sans text-[22px] font-bold tracking-[-0.032em] text-ink sm:text-[24px]">
           {{ site.name }}
         </span>
       </a>

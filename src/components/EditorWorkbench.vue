@@ -540,7 +540,7 @@ onUnmounted(() => {
 
     <div
       ref="workbenchRef"
-      class="relative mx-auto overflow-hidden rounded-2xl border border-line-strong bg-surface text-left font-ui shadow-[0_0_0_1px_rgba(255,255,255,0.8)_inset,0_32px_64px_-16px_rgba(15,29,40,0.22)] ring-1 ring-black/[0.04]"
+      class="relative mx-auto overflow-hidden rounded-2xl border border-line-strong bg-surface text-left font-ui shadow-[0_0_0_1px_rgba(255,255,255,0.8)_inset,0_16px_36px_-18px_rgba(15,29,40,0.16)] ring-1 ring-black/[0.04]"
       @pointerdown="handleVisitorManualClick"
     >
       <div v-if="openMenu" class="fixed inset-0 z-30" @click="openMenu = null" />
@@ -555,7 +555,7 @@ onUnmounted(() => {
       <aside class="hidden w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
         <div class="flex h-[72px] shrink-0 items-center gap-2.5 px-3.5">
           <BrandMark class="size-7" />
-          <span class="font-ui text-[15px] font-extrabold tracking-[-0.03em] uppercase text-ink">{{ site.name }}</span>
+          <span class="font-ui text-[15px] font-bold tracking-[-0.03em] text-ink">My workspace</span>
           <span
             class="ml-auto grid size-6 place-items-center rounded-md border border-line bg-surface text-muted shadow-xs"
           >
@@ -666,7 +666,7 @@ onUnmounted(() => {
           <div class="flex shrink-0 items-center gap-2">
             <span
               data-cursor-target="health-badge"
-              class="hidden items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[12px] font-semibold text-mint ring-1 ring-mint/20 sm:flex"
+              class="hidden items-center gap-1.5 rounded-full bg-mint-soft px-2.5 py-1 text-[12px] font-semibold text-mint ring-1 ring-mint/20 !hidden"
             >
               <Icon name="check-circle" class="size-3.5" />
               Email Health
@@ -708,7 +708,7 @@ onUnmounted(() => {
             </div>
 
             <div
-              class="relative z-20 flex h-11 shrink-0 items-center border-b border-line bg-surface px-4 sm:px-6"
+              class="editor-format-toolbar relative z-20 flex h-11 min-w-0 shrink-0 items-center border-b border-line bg-surface"
             >
               <button
                 type="button"
@@ -728,7 +728,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   data-cursor-target="toolbar-font-btn"
-                  class="flex h-8 w-[120px] items-center justify-between rounded-lg bg-subtle px-2.5 text-xs font-medium transition-colors hover:bg-line/60 xl:w-[136px] cursor-pointer"
+                  class="flex h-8 w-[120px] items-center justify-between rounded-lg border border-line bg-surface px-2.5 text-xs font-medium transition-colors hover:bg-line/60 xl:w-[136px] cursor-pointer"
                   @click="toggleMenu('font')"
                 >
                   <span class="truncate">{{ fmt.font }}</span>
@@ -755,7 +755,7 @@ onUnmounted(() => {
               <div class="relative ml-2 shrink-0">
                 <button
                   type="button"
-                  class="flex h-8 w-16 items-center justify-between rounded-lg bg-subtle px-2.5 text-xs font-medium transition-colors hover:bg-line/60"
+                  class="flex h-8 w-16 items-center justify-between rounded-lg border border-line bg-surface px-2.5 text-xs font-medium transition-colors hover:bg-line/60"
                   @click="toggleMenu('size')"
                 >
                   {{ fmt.size }}
@@ -857,13 +857,13 @@ onUnmounted(() => {
                 <Icon name="align-center" class="size-4" />
               </button>
 
-              <span class="ml-auto hidden shrink-0 pl-3 text-[11px] text-muted/70 xl:block">
+              <span class="toolbar-context ml-auto hidden min-w-0 truncate pl-3 text-[11px] text-muted/70 xl:block">
                 Editing {{ formatTarget === 'text' ? 'paragraph' : 'heading' }}
               </span>
             </div>
 
             <div
-              class="relative flex min-h-[820px] flex-1 flex-col justify-start px-4 py-8 pb-24 transition-colors sm:min-h-[870px] sm:px-8 sm:py-10 sm:pb-28 lg:min-h-[900px]"
+              class="relative flex min-h-[760px] flex-1 flex-col justify-start px-4 py-8 pb-24 transition-colors sm:px-8 sm:pb-24"
               :style="canvasBgStyle"
             >
               <div
@@ -915,12 +915,20 @@ onUnmounted(() => {
                   >
                     <span
                       v-if="builtBlocks.has('image')"
-                      class="relative block h-40 overflow-hidden bg-gradient-to-br from-[#2b3440] via-[#3d4a59] to-[#1d252e]"
+                      class="relative block h-52 overflow-hidden bg-ink"
                       :class="[ringClass('image'), isFullBleed ? '' : 'rounded-lg']"
                     >
-                      <span class="absolute inset-x-0 bottom-0 p-4 text-left">
+                      <img
+                        src="/templates/demo-hero.webp"
+                        alt=""
+                        width="1040"
+                        height="585"
+                        loading="lazy"
+                        class="absolute inset-0 size-full object-cover"
+                      />
+                      <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-14 text-left">
                         <span
-                          class="block text-[10px] font-bold tracking-[0.14em] text-mint-soft uppercase"
+                          class="block text-[10px] font-bold tracking-[0.14em] text-white/85 uppercase"
                         >
                           Limited capsule
                         </span>
@@ -931,7 +939,7 @@ onUnmounted(() => {
                     </span>
                     <span
                       v-else
-                      class="grid h-40 place-items-center gap-1.5 border-2 border-dashed border-line-strong bg-subtle/60 text-muted"
+                      class="grid h-52 place-items-center gap-1.5 border-2 border-dashed border-line-strong bg-subtle/60 text-muted"
                       :class="[ringClass('image'), isFullBleed ? '' : 'rounded-lg']"
                     >
                       <Icon name="image" class="size-5" />
@@ -968,7 +976,7 @@ onUnmounted(() => {
                     <span v-if="formats.heading.list !== 'none'" class="mr-1">
                       {{ formats.heading.list === 'bullet' ? '•' : '1.' }}
                     </span>
-                    Architectural knitwear &amp; outerwear
+                    Stoneware for slower evenings
                   </span>
                   <Transition name="select-fade">
                     <span v-if="selected === 'heading'" class="pointer-events-none absolute inset-0">
@@ -1003,8 +1011,7 @@ onUnmounted(() => {
                     <span v-if="formats.text.list !== 'none'" class="mr-1">
                       {{ formats.text.list === 'bullet' ? '•' : '1.' }}
                     </span>
-                    Crafted from sustainable deadstock merino. Built for weather that can’t make up
-                    its mind.
+                    Hand-thrown in small batches and glazed for low autumn light.
                   </span>
                   <span v-else class="block space-y-1.5 py-1">
                     <span class="block h-2 w-full rounded-full border border-dashed border-line-strong" />
@@ -1079,42 +1086,52 @@ onUnmounted(() => {
                       class="block rounded-lg border border-line text-center transition-all"
                       :class="activeView === 'mobile' ? 'p-2' : 'p-3'"
                     >
-                      <span
-                        class="mb-2 block rounded bg-gradient-to-br from-subtle to-[#e7eaf2] transition-all"
-                        :class="activeView === 'mobile' ? 'h-14' : 'h-20'"
+                      <img
+                        src="/templates/demo-eclipse.webp"
+                        alt=""
+                        width="400"
+                        height="400"
+                        loading="lazy"
+                        class="mb-2 block w-full rounded object-cover transition-all"
+                        :class="activeView === 'mobile' ? 'h-16' : 'h-28'"
                       />
                       <span
                         class="block font-bold leading-tight"
                         :class="activeView === 'mobile' ? 'text-[11px]' : 'text-[12px]'"
                       >
-                        Merino Overcoat
-                      </span>
-                      <span
-                        class="block text-muted"
-                        :class="activeView === 'mobile' ? 'text-[10px]' : 'text-[11px]'"
-                      >
-                        $320.00
-                      </span>
-                    </span>
-                    <span
-                      class="block rounded-lg border border-line text-center transition-all"
-                      :class="activeView === 'mobile' ? 'p-2' : 'p-3'"
-                    >
-                      <span
-                        class="mb-2 block rounded bg-gradient-to-br from-subtle to-[#e7eaf2] transition-all"
-                        :class="activeView === 'mobile' ? 'h-14' : 'h-20'"
-                      />
-                      <span
-                        class="block font-bold leading-tight"
-                        :class="activeView === 'mobile' ? 'text-[11px]' : 'text-[12px]'"
-                      >
-                        Ribbed Crewneck
+                        Eclipse Vessel
                       </span>
                       <span
                         class="block text-muted"
                         :class="activeView === 'mobile' ? 'text-[10px]' : 'text-[11px]'"
                       >
                         $185.00
+                      </span>
+                    </span>
+                    <span
+                      class="block rounded-lg border border-line text-center transition-all"
+                      :class="activeView === 'mobile' ? 'p-2' : 'p-3'"
+                    >
+                      <img
+                        src="/templates/demo-radius.webp"
+                        alt=""
+                        width="400"
+                        height="400"
+                        loading="lazy"
+                        class="mb-2 block w-full rounded object-cover transition-all"
+                        :class="activeView === 'mobile' ? 'h-16' : 'h-28'"
+                      />
+                      <span
+                        class="block font-bold leading-tight"
+                        :class="activeView === 'mobile' ? 'text-[11px]' : 'text-[12px]'"
+                      >
+                        Radius Lamp
+                      </span>
+                      <span
+                        class="block text-muted"
+                        :class="activeView === 'mobile' ? 'text-[10px]' : 'text-[11px]'"
+                      >
+                        $240.00
                       </span>
                     </span>
                   </template>
@@ -1271,7 +1288,7 @@ onUnmounted(() => {
                   class="flex h-8 flex-1 items-center justify-center rounded-lg text-[13px] transition-colors cursor-pointer"
                   :class="
                     activeTab === 'properties'
-                      ? 'bg-surface font-semibold text-ink shadow-xs'
+                      ? 'bg-brand font-semibold text-white shadow-xs'
                       : 'font-medium text-muted hover:text-ink'
                   "
                   @click="activeTab = 'properties'"
@@ -1284,7 +1301,7 @@ onUnmounted(() => {
                   class="flex h-8 flex-1 items-center justify-center rounded-lg text-[13px] transition-colors"
                   :class="
                     activeTab === 'blocks'
-                      ? 'bg-surface font-semibold text-ink shadow-xs'
+                      ? 'bg-brand font-semibold text-white shadow-xs'
                       : 'font-medium text-muted hover:text-ink'
                   "
                   @click="activeTab = 'blocks'"
@@ -1767,6 +1784,33 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.editor-format-toolbar {
+  container-type: inline-size;
+  padding-inline: 12px;
+  justify-content: space-between;
+  gap: 0;
+}
+.editor-format-toolbar > button {
+  width: 24px;
+  height: 28px;
+}
+.editor-format-toolbar > span:not(.toolbar-context) {
+  margin-inline: 5px;
+}
+.editor-format-toolbar > div > button {
+  width: 100px;
+  padding-inline: 8px;
+}
+.editor-format-toolbar > div + div > button {
+  width: 48px;
+}
+.editor-format-toolbar .toolbar-context {
+  display: none;
+}
+@container (min-width: 700px) {
+  .editor-format-toolbar .toolbar-context { display: block; }
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 150ms ease;

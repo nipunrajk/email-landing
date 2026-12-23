@@ -59,8 +59,6 @@ const BRAND_VALUES = [
 // not on this list, so they are held to the rule. If you add an entry, leave a
 // reason — an unexplained allowlist entry is just a hole.
 const ALLOWLIST = {
-  'email-landing/src/components/BrandMark.vue':
-    'SVG gradient stops. The logo is artwork, and its three stops are brand tokens by design.',
   'email-landing/src/components/SiteFooter.vue':
     'The confetti ramp samples token values to paint canvas dots, which has to be literal.',
   'email-landing/src/components/EditorWorkbench.vue':

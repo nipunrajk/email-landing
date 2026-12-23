@@ -1,81 +1,28 @@
+<!-- Split G: the design on the left, the finished email on the right. Fills are the
+     brand tokens. Same artwork as docs/logo/1-split-g/symbol.svg; the browser tab has
+     its own bolder cut in public/favicon.svg. -->
 <template>
   <svg
-    viewBox="0 0 100 100"
+    viewBox="0 0 256 256"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     class="brand-mark shrink-0"
     aria-hidden="true"
   >
-    <defs>
-      <!-- Baseplate: built around the shared brand anchor #123c5a — the editor's
-           --color-brand sits at the midpoint, with the plate darkening into it from
-           a lit top edge, so the mark reads as the same blue as the editor. Stops
-           mirror email-canvas/public/logo.svg, which is the canonical artwork. -->
-      <linearGradient id="lego-plate-grad" x1="18%" y1="0%" x2="82%" y2="100%">
-        <stop offset="0%" stop-color="#2e7fa6" />
-        <stop offset="52%" stop-color="#123c5a" />
-        <stop offset="100%" stop-color="#0c2c42" />
-      </linearGradient>
-
-      <!-- Arrow shadow: cast in the system's darkest ground, not generic black -->
-      <filter id="arrow-shadow" x="-20%" y="-20%" width="150%" height="150%">
-        <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#0a2231" flood-opacity="0.5" />
-      </filter>
-    </defs>
-
-    <!-- Chamfered Modular Baseplate -->
     <path
-      d="M14 0 H86 L100 14 V86 L86 100 H14 L0 86 V14 Z"
-      fill="url(#lego-plate-grad)"
-      class="badge-base"
+      fill="var(--color-tint)"
+      fill-rule="evenodd"
+      d="M200,0c30.93,0 56,25.07 56,56v144c0,30.93 -25.07,56 -56,56l-74,0l0,-256z"
     />
-
-
-
-    <!-- ↗ Dispatch Arrow -->
-    <g class="arrow-group" filter="url(#arrow-shadow)">
-      <path
-        d="M28 29.5 H70.5 V72"
-        stroke="#FFFFFF"
-        stroke-width="11"
-        stroke-linecap="butt"
-        stroke-linejoin="miter"
-      />
-      <path
-        d="M70.5 29.5 L27 73"
-        stroke="#FFFFFF"
-        stroke-width="11"
-        stroke-linecap="butt"
-      />
-    </g>
+    <path
+      fill="var(--color-surface)"
+      fill-rule="evenodd"
+      d="M36,128c0,-50.81 41.19,-92 92,-92v38c-29.82,0 -54,24.18 -54,54c0,29.82 24.18,54 54,54v38c-50.81,0 -92,-41.19 -92,-92z"
+    />
+    <path
+      fill="var(--color-brand)"
+      fill-rule="evenodd"
+      d="M0,56c0,-30.93 25.07,-56 56,-56l72,0v36c-50.81,0 -92,41.19 -92,92c0,50.81 41.19,92 92,92v36h-72c-30.93,0 -56,-25.07 -56,-56zM74,128c0,-29.82 24.18,-54 54,-54v38.88h92v16.12l-0.01,0c-0.07,6.83 -0.89,13.48 -2.37,19.88c-9.46,40.75 -45.99,71.12 -89.62,71.12v-38c22.42,0 41.65,-13.66 49.82,-33.12l-49.82,0v33.12c-29.82,0 -54,-24.18 -54,-54zM193.05,62.95l-26.87,26.87c-9.77,-9.77 -23.27,-15.82 -38.18,-15.82v-38c25.41,0 48.41,10.3 65.05,26.95z"
+    />
   </svg>
 </template>
-
-<style scoped>
-.brand-mark {
-  overflow: visible;
-}
-
-.badge-base {
-  transition: filter 160ms ease;
-}
-
-:global(.group:hover) .badge-base,
-.brand-mark:hover .badge-base {
-  filter: brightness(1.06);
-}
-
-:global(.group:active) .brand-mark,
-.brand-mark:active {
-  transform: scale(0.98);
-  transition: transform 100ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-mark,
-  .badge-base {
-    transition: none !important;
-    transform: none !important;
-  }
-}
-</style>

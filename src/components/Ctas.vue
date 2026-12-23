@@ -64,11 +64,11 @@ onBeforeUnmount(() => {
       href="/interactive-vedio.mp4"
       class="btn btn-ghost !rounded-xl group"
       :class="`btn-${size}`"
-      title="Watch interactive demo video"
+      title="Watch product demo"
       @click.prevent="openVideo"
     >
       <Icon name="play-circle" class="size-4 text-brand transition-transform group-hover:scale-110" />
-      <span>Live Interactive Demo</span>
+      <span>Watch demo</span>
     </a>
 
     <!-- Interactive Video Modal -->
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
           class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10"
           role="dialog"
           aria-modal="true"
-          aria-label="Interactive Demo Video"
+          aria-label="Product demo video"
         >
           <!-- Backdrop -->
           <div

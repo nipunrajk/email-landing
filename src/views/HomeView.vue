@@ -1,23 +1,10 @@
 <script setup lang="ts">
 import SiteHeader from '@/components/SiteHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
-import CompatibilityBar from '@/components/CompatibilityBar.vue'
-import FeatureGrid from '@/components/FeatureGrid.vue'
-import AudienceRow from '@/components/AudienceRow.vue'
+import ProductStory from '@/components/ProductStory.vue'
 import TemplateGallery from '@/components/TemplateGallery.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 </script>
-
 <template>
-  <div id="top" class="min-h-svh bg-canvas text-ink">
-    <SiteHeader />
-    <main>
-      <HeroSection />
-      <CompatibilityBar />
-      <FeatureGrid />
-      <AudienceRow />
-      <TemplateGallery />
-    </main>
-    <SiteFooter />
-  </div>
+  <div id="top" class="launch-page"><SiteHeader /><main><HeroSection /><ProductStory /><TemplateGallery /></main><SiteFooter /></div>
 </template>
