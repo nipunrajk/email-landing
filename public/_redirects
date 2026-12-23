@@ -1,1 +1,6 @@
+# Photos in emails made from the old templates. The files live in the editor,
+# next to the new ones. This site's own template pictures are .webp, so they stay here.
+/templates/:name.png    https://app.getdraft.design/templates/:name.png   302
+/templates/:name.jpg    https://app.getdraft.design/templates/:name.jpg   302
+
 /*    /index.html   200
