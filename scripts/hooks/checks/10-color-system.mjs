@@ -19,25 +19,21 @@ import { dirname, resolve, relative, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const SELF = dirname(fileURLToPath(import.meta.url))
-// scripts/hooks/checks -> repo -> projects-2026
+// scripts/hooks/checks -> repo -> the folder holding both repos
 const ROOT = resolve(SELF, '..', '..', '..', '..')
-const LANDING = join(ROOT, 'email-landing')
-const EDITOR = join(ROOT, 'email-canvas')
+// This script only lives in the landing repo, so that repo is wherever we are.
+// The editor sits next to it as `app`, or `email-canvas` in a plain clone.
+// Messages and ALLOWLIST always use the GitHub repo names, not the folder names.
+const LANDING = resolve(SELF, '..', '..', '..')
+const EDITOR = ['app', 'email-canvas'].map((n) => join(ROOT, n)).find((d) => existsSync(join(d, 'src/app/globals.css')))
+  ?? join(ROOT, 'app')
 
 const LANDING_CSS = join(LANDING, 'src/style.css')
 const EDITOR_CSS = join(EDITOR, 'src/app/globals.css')
 const LANDING_MD = join(LANDING, 'COLOR_SYSTEM.md')
 const EDITOR_MD = join(EDITOR, 'COLOR_SYSTEM.md')
 
-const isEditor = basename(dirname(dirname(SELF))) === 'email-canvas'
-const SELF_REPO = isEditor ? EDITOR : LANDING
-const SIBLING = isEditor ? LANDING : EDITOR
-const SELF_CSS = isEditor ? EDITOR_CSS : LANDING_CSS
-const SELF_MD = isEditor ? EDITOR_MD : LANDING_MD
-
-function basename(p) {
-  return p.split('/').pop()
-}
+const SIBLING = EDITOR
 
 // The 15 tokens that must be identical under the same name in both repos.
 // `muted` is excluded on purpose: it is the same value under a different name
@@ -118,8 +114,8 @@ function statIsDir(p) {
 }
 
 // ── 0. can we even run? ────────────────────────────────────────────────────
-if (!existsSync(SELF_CSS)) {
-  console.log('color-system: SKIP — cannot find this repo’s stylesheet at ' + relative(ROOT, SELF_CSS))
+if (!existsSync(LANDING_CSS)) {
+  console.log('color-system: SKIP — cannot find this repo’s stylesheet at ' + relative(ROOT, LANDING_CSS))
   process.exit(2)
 }
 
@@ -180,20 +176,20 @@ for (const [label, repoDir, mdPath, cssPath] of [
 }
 
 // ── 3. hardcoded brand values in components ────────────────────────────────
-for (const repo of ['email-landing', 'email-canvas']) {
-  const src = join(ROOT, repo, 'src')
+for (const [repo, repoDir] of [['email-landing', LANDING], ['email-canvas', EDITOR]]) {
+  const src = join(repoDir, 'src')
   if (!existsSync(src)) continue
   for (const file of walk(src)) {
     if (!/\.(vue|tsx?|jsx?|svelte|css)$/.test(file)) continue
     if (file.endsWith('globals.css') || file.endsWith('style.css')) continue
-    const key = relative(ROOT, file)
+    const key = join(repo, relative(repoDir, file))
     if (key in ALLOWLIST) continue
     const text = readFileSync(file, 'utf8')
     for (const v of BRAND_VALUES) {
       const lines = text.split('\n')
       for (let i = 0; i < lines.length; i++) {
         if (lines[i].includes(v)) {
-          fail(`${relative(ROOT, file)}:${i + 1} hardcodes the brand value ${v} — use the token instead (or add it to ALLOWLIST with a reason)`)
+          fail(`${key}:${i + 1} hardcodes the brand value ${v} — use the token instead (or add it to ALLOWLIST with a reason)`)
         }
       }
     }

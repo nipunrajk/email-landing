@@ -24,7 +24,7 @@ it is a bug — use the token.
 
 ## 2. The palette
 
-15 tokens shared byte-for-byte with [`email-canvas`](../email-canvas/COLOR_SYSTEM.md), plus
+15 tokens shared byte-for-byte with [`email-canvas`](../app/COLOR_SYSTEM.md), plus
 a 16th value that is renamed on that side. **This table is identical in both repos and is
 enforced by a pre-commit hook (§5).** Do not edit one copy.
 
